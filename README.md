@@ -1,11 +1,16 @@
+<p align="center"><img src="https://raw.githubusercontent.com/adkulik/ha-energy-sites/main/custom_components/energy_sites/brand/icon.png" alt="Energy Sites logo" width="128"></p>
+
 # Energy Sites
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-energy-sites&category=integration)
+[![GitHub release](https://img.shields.io/github/v/release/adkulik/ha-energy-sites)](https://github.com/adkulik/ha-energy-sites/releases)
+[![License](https://img.shields.io/github/license/adkulik/ha-energy-sites)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-adkulik-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-adkulik-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adkulik)
 
 Several independent Energy dashboards in one Home Assistant: one for each apartment, building, tenant or solar installation.
 
 Home Assistant has a single Energy configuration, so the meters of all your properties end up in one total. Energy Sites gives every site its own dashboard, built from Home Assistant's own energy pages.
-
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-adkulik-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-adkulik-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adkulik)
 
 ## What each site gets
 
@@ -71,6 +76,13 @@ collection_key: energy_site_01abc...
 - **Before you remove the integration or disable all sites, remove single cards that use a site key.** Without the integration they show your main Energy data.
 - Dashboards of sites are managed by the integration and cannot be edited.
 - The statement is an overview, not an invoice.
+
+## Support
+
+This integration is free and will stay free. If you find it useful, you can support further development:
+
+<a href="https://buymeacoffee.com/adkulik"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+<a href="https://github.com/sponsors/adkulik"><img src="https://raw.githubusercontent.com/adkulik/ha-energy-sites/main/images/github-sponsors-button.png" alt="Sponsor on GitHub" height="50"></a>
 
 ## License
 
