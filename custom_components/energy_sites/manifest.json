@@ -1,9 +1,21 @@
 {
   "domain": "energy_sites",
   "name": "Energy Sites",
-  "codeowners": ["@adkulik"],
+  "categories": [
+    "energy.meters_monitoring"
+  ],
+  "codeowners": [
+    "@adkulik"
+  ],
   "config_flow": true,
-  "dependencies": ["energy", "frontend", "http", "lovelace", "recorder", "websocket_api"],
+  "dependencies": [
+    "energy",
+    "frontend",
+    "http",
+    "lovelace",
+    "recorder",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/adkulik/ha-energy-sites",
   "integration_type": "service",
   "iot_class": "calculated",
