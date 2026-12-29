@@ -22,9 +22,13 @@ Your existing Energy dashboard and its settings are never changed.
 
 Needs Home Assistant 2026.12 or newer.
 
-1. Open **Settings → Marketplace** and search for **Energy Sites**.
+1. Open **Settings → Marketplace** and search for **Energy Sites**, or use this button:
+
+   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-energy-sites&category=integration)
 2. Download it and restart Home Assistant if asked.
-3. Go to **Settings → Devices & services → Add integration** and choose **Energy Sites**.
+3. Go to **Settings → Devices & services → Add integration** and choose **Energy Sites**, or use this button:
+
+   [![Open your Home Assistant instance and start setting up Energy Sites.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=energy_sites)
 
 If it is not listed yet, add `https://github.com/adkulik/ha-energy-sites` in the Marketplace as a custom repository of type **Integration**.
 
