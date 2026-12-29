@@ -20,5 +20,5 @@
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/adkulik/ha-energy-sites/issues",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
