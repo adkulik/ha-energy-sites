@@ -1,0 +1,411 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New site",
+        "description": "A site gets its own energy dashboard. After this step, add its meters on the integration page.",
+        "data": {
+          "name": "Name",
+          "icon": "Icon",
+          "show_in_sidebar": "Show in sidebar"
+        }
+      }
+    },
+    "error": {
+      "name_required": "Enter a name."
+    },
+    "initiate_flow": {
+      "user": "Add site"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "icon": "Icon",
+          "show_in_sidebar": "Show in sidebar"
+        },
+        "description": "To place single energy cards on your own dashboard, enter this as their collection key: `{key}`"
+      }
+    }
+  },
+  "config_subentries": {
+    "grid": {
+      "initiate_flow": {
+        "user": "Add grid connection",
+        "reconfigure": "Change grid connection"
+      },
+      "entry_type": "Grid connection",
+      "step": {
+        "user": {
+          "title": "Add grid connection",
+          "data": {
+            "stat_energy_from": "Energy taken from the grid",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "stat_energy_to": "Energy returned to the grid",
+            "export_price": "Price of returned energy",
+            "export_price_entity": "Price sensor of returned energy",
+            "stat_compensation": "Existing compensation statistic",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live power",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "stat_compensation": "Only if another integration already tracks the money. Leave the price empty then.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day.",
+            "stat_rate": "Positive when you take energy from the grid, negative when you return it."
+          }
+        },
+        "reconfigure": {
+          "title": "Change grid connection",
+          "data": {
+            "stat_energy_from": "Energy taken from the grid",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "stat_energy_to": "Energy returned to the grid",
+            "export_price": "Price of returned energy",
+            "export_price_entity": "Price sensor of returned energy",
+            "stat_compensation": "Existing compensation statistic",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live power",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "stat_compensation": "Only if another integration already tracks the money. Leave the price empty then.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day.",
+            "stat_rate": "Positive when you take energy from the grid, negative when you return it."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    },
+    "solar": {
+      "initiate_flow": {
+        "user": "Add solar panels",
+        "reconfigure": "Change solar panels"
+      },
+      "entry_type": "Solar panels",
+      "step": {
+        "user": {
+          "title": "Add solar panels",
+          "data": {
+            "stat_energy_from": "Solar production",
+            "config_entry_solar_forecast": "Production forecast",
+            "stat_rate": "Live power",
+            "name": "Name"
+          }
+        },
+        "reconfigure": {
+          "title": "Change solar panels",
+          "data": {
+            "stat_energy_from": "Solar production",
+            "config_entry_solar_forecast": "Production forecast",
+            "stat_rate": "Live power",
+            "name": "Name"
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    },
+    "battery": {
+      "initiate_flow": {
+        "user": "Add battery",
+        "reconfigure": "Change battery"
+      },
+      "entry_type": "Battery",
+      "step": {
+        "user": {
+          "title": "Add battery",
+          "data": {
+            "stat_energy_from": "Energy out of the battery",
+            "stat_energy_to": "Energy into the battery",
+            "stat_rate": "Live power",
+            "stat_soc": "State of charge",
+            "name": "Name"
+          },
+          "data_description": {
+            "stat_rate": "Positive when the battery discharges, negative when it charges."
+          }
+        },
+        "reconfigure": {
+          "title": "Change battery",
+          "data": {
+            "stat_energy_from": "Energy out of the battery",
+            "stat_energy_to": "Energy into the battery",
+            "stat_rate": "Live power",
+            "stat_soc": "State of charge",
+            "name": "Name"
+          },
+          "data_description": {
+            "stat_rate": "Positive when the battery discharges, negative when it charges."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    },
+    "gas": {
+      "initiate_flow": {
+        "user": "Add gas meter",
+        "reconfigure": "Change gas meter"
+      },
+      "entry_type": "Gas meter",
+      "step": {
+        "user": {
+          "title": "Add gas meter",
+          "data": {
+            "stat_energy_from": "Meter",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day."
+          }
+        },
+        "reconfigure": {
+          "title": "Change gas meter",
+          "data": {
+            "stat_energy_from": "Meter",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    },
+    "water": {
+      "initiate_flow": {
+        "user": "Add water meter",
+        "reconfigure": "Change water meter"
+      },
+      "entry_type": "Water meter",
+      "step": {
+        "user": {
+          "title": "Add water meter",
+          "data": {
+            "stat_energy_from": "Meter",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day."
+          }
+        },
+        "reconfigure": {
+          "title": "Change water meter",
+          "data": {
+            "stat_energy_from": "Meter",
+            "price": "Price",
+            "price_entity": "Price sensor",
+            "stat_cost": "Existing cost statistic",
+            "fixed_monthly_cost": "Fixed monthly cost",
+            "backfill_from": "Calculate past costs from",
+            "stat_rate": "Live flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "price": "Per kWh for energy, per m³ for volume. Meters in ft³ or gallons use their own unit.",
+            "price_entity": "Use this instead of a fixed price. Units such as EUR/MWh are converted.",
+            "stat_cost": "Only if another integration already tracks the money. Leave the price empty then.",
+            "fixed_monthly_cost": "Spread evenly over the month and added to the cost of this meter.",
+            "backfill_from": "Uses the hourly history of the meter and the prices above. Hours that were already counted live stay as they are. Later price changes do not rewrite the past: to calculate again, choose another day."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    },
+    "device": {
+      "initiate_flow": {
+        "user": "Add individual device",
+        "reconfigure": "Change device"
+      },
+      "entry_type": "Device",
+      "step": {
+        "user": {
+          "title": "Add individual device",
+          "data": {
+            "kind": "Type",
+            "stat_consumption": "Meter",
+            "included_in_stat": "Upstream device",
+            "stat_rate": "Live power or flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "included_in_stat": "The device this one is measured behind, so it is not counted twice."
+          }
+        },
+        "reconfigure": {
+          "title": "Change device",
+          "data": {
+            "kind": "Type",
+            "stat_consumption": "Meter",
+            "included_in_stat": "Upstream device",
+            "stat_rate": "Live power or flow rate",
+            "name": "Name"
+          },
+          "data_description": {
+            "included_in_stat": "The device this one is measured behind, so it is not counted twice."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Choose a meter.",
+        "no_statistics": "This has no statistics yet. New sensors need a few minutes.",
+        "not_a_meter": "This does not count consumption. Choose a sensor with a growing total.",
+        "wrong_unit": "The unit does not fit this type of meter.",
+        "one_price": "Give either a fixed price or a price sensor.",
+        "cost_or_price": "Give either an existing statistic or prices.",
+        "price_needs_entity": "Only a sensor can be priced. For this statistic choose an existing cost statistic.",
+        "invalid_date": "This is not a valid date.",
+        "date_in_future": "The date is in the future.",
+        "backfill_needs_price": "Past costs need a price or a fixed monthly cost.",
+        "price_no_history": "This price sensor has no hourly history, so past costs cannot be calculated from it.",
+        "own_upstream": "A device cannot be behind itself.",
+        "already_used": "This site already has this meter.",
+        "price_wrong_unit": "The unit of this price does not fit the meter."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "electricity": "Electricity",
+        "gas": "Gas",
+        "water": "Water"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cost": {
+        "name": "Cost"
+      },
+      "compensation": {
+        "name": "Compensation"
+      }
+    }
+  },
+  "issues": {
+    "frontend_incompatible": {
+      "title": "Energy Sites does not support this Home Assistant version",
+      "description": "Home Assistant changed how its energy pages load their data. To avoid showing wrong figures, the dashboards of your sites are paused. Your meters and costs are still recorded. Check for an update of Energy Sites."
+    }
+  }
+}

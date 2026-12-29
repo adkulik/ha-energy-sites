@@ -1,0 +1,411 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Új helyszín",
+        "description": "A helyszín saját energia-irányítópultot kap. A mérőit ezután az integráció oldalán add hozzá.",
+        "data": {
+          "name": "Név",
+          "icon": "Ikon",
+          "show_in_sidebar": "Megjelenik az oldalsávban"
+        }
+      }
+    },
+    "error": {
+      "name_required": "Adj meg egy nevet."
+    },
+    "initiate_flow": {
+      "user": "Helyszín hozzáadása"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "icon": "Ikon",
+          "show_in_sidebar": "Megjelenik az oldalsávban"
+        },
+        "description": "Ha a gyári energiakártyákat a saját irányítópultodra is kitennéd, ezt add meg náluk gyűjteménykulcsnak (collection_key): `{key}`"
+      }
+    }
+  },
+  "config_subentries": {
+    "grid": {
+      "initiate_flow": {
+        "user": "Hálózat hozzáadása",
+        "reconfigure": "Hálózat módosítása"
+      },
+      "entry_type": "Hálózat",
+      "step": {
+        "user": {
+          "title": "Hálózat hozzáadása",
+          "data": {
+            "stat_energy_from": "Hálózatból vételezett energia",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "stat_energy_to": "Hálózatba visszatáplált energia",
+            "export_price": "A visszatáplált energia ára",
+            "export_price_entity": "A visszatáplált energia árszenzora",
+            "stat_compensation": "Meglévő visszatáplálási bevétel statisztikája",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "stat_compensation": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot.",
+            "stat_rate": "Vételezéskor pozitív, visszatápláláskor negatív."
+          }
+        },
+        "reconfigure": {
+          "title": "Hálózat módosítása",
+          "data": {
+            "stat_energy_from": "Hálózatból vételezett energia",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "stat_energy_to": "Hálózatba visszatáplált energia",
+            "export_price": "A visszatáplált energia ára",
+            "export_price_entity": "A visszatáplált energia árszenzora",
+            "stat_compensation": "Meglévő visszatáplálási bevétel statisztikája",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "stat_compensation": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot.",
+            "stat_rate": "Vételezéskor pozitív, visszatápláláskor negatív."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    },
+    "solar": {
+      "initiate_flow": {
+        "user": "Napelem hozzáadása",
+        "reconfigure": "Napelem módosítása"
+      },
+      "entry_type": "Napelem",
+      "step": {
+        "user": {
+          "title": "Napelem hozzáadása",
+          "data": {
+            "stat_energy_from": "Napelem termelése",
+            "config_entry_solar_forecast": "Termelés-előrejelzés",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "name": "Név"
+          }
+        },
+        "reconfigure": {
+          "title": "Napelem módosítása",
+          "data": {
+            "stat_energy_from": "Napelem termelése",
+            "config_entry_solar_forecast": "Termelés-előrejelzés",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "name": "Név"
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    },
+    "battery": {
+      "initiate_flow": {
+        "user": "Akku hozzáadása",
+        "reconfigure": "Akku módosítása"
+      },
+      "entry_type": "Akku",
+      "step": {
+        "user": {
+          "title": "Akku hozzáadása",
+          "data": {
+            "stat_energy_from": "Akkuból kivett energia",
+            "stat_energy_to": "Akkuba töltött energia",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "stat_soc": "Töltöttség",
+            "name": "Név"
+          },
+          "data_description": {
+            "stat_rate": "Kisütéskor pozitív, töltéskor negatív."
+          }
+        },
+        "reconfigure": {
+          "title": "Akku módosítása",
+          "data": {
+            "stat_energy_from": "Akkuból kivett energia",
+            "stat_energy_to": "Akkuba töltött energia",
+            "stat_rate": "Pillanatnyi teljesítmény",
+            "stat_soc": "Töltöttség",
+            "name": "Név"
+          },
+          "data_description": {
+            "stat_rate": "Kisütéskor pozitív, töltéskor negatív."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    },
+    "gas": {
+      "initiate_flow": {
+        "user": "Gázmérő hozzáadása",
+        "reconfigure": "Gázmérő módosítása"
+      },
+      "entry_type": "Gázmérő",
+      "step": {
+        "user": {
+          "title": "Gázmérő hozzáadása",
+          "data": {
+            "stat_energy_from": "Mérő",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot."
+          }
+        },
+        "reconfigure": {
+          "title": "Gázmérő módosítása",
+          "data": {
+            "stat_energy_from": "Mérő",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    },
+    "water": {
+      "initiate_flow": {
+        "user": "Vízmérő hozzáadása",
+        "reconfigure": "Vízmérő módosítása"
+      },
+      "entry_type": "Vízmérő",
+      "step": {
+        "user": {
+          "title": "Vízmérő hozzáadása",
+          "data": {
+            "stat_energy_from": "Mérő",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot."
+          }
+        },
+        "reconfigure": {
+          "title": "Vízmérő módosítása",
+          "data": {
+            "stat_energy_from": "Mérő",
+            "price": "Ár",
+            "price_entity": "Árszenzor",
+            "stat_cost": "Meglévő költségstatisztika",
+            "fixed_monthly_cost": "Fix havi díj",
+            "backfill_from": "Korábbi költségek számítása ettől a naptól",
+            "stat_rate": "Pillanatnyi áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "price": "Energiánál kWh-nként, térfogatnál m³-enként.",
+            "price_entity": "Fix ár helyett. Az olyan egységeket, mint az EUR/MWh, átváltja.",
+            "stat_cost": "Csak ha egy másik integráció már számolja az összeget. Ilyenkor az ár maradjon üres.",
+            "fixed_monthly_cost": "Egyenletesen elosztva a hónapra, hozzáadódik a mérő költségéhez.",
+            "backfill_from": "A mérő óránkénti előzményeiből és a fenti árakból számol. Az élőben már összeszámolt órákhoz nem nyúl. Későbbi árváltozás nem írja át a múltat: újraszámoláshoz adj meg másik napot."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    },
+    "device": {
+      "initiate_flow": {
+        "user": "Fogyasztó hozzáadása",
+        "reconfigure": "Fogyasztó módosítása"
+      },
+      "entry_type": "Fogyasztó",
+      "step": {
+        "user": {
+          "title": "Fogyasztó hozzáadása",
+          "data": {
+            "kind": "Típus",
+            "stat_consumption": "Mérő",
+            "included_in_stat": "Felette lévő fogyasztó",
+            "stat_rate": "Pillanatnyi teljesítmény vagy áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "included_in_stat": "Az a fogyasztó, amely mögött ezt mérjük, hogy ne számítson duplán."
+          }
+        },
+        "reconfigure": {
+          "title": "Fogyasztó módosítása",
+          "data": {
+            "kind": "Típus",
+            "stat_consumption": "Mérő",
+            "included_in_stat": "Felette lévő fogyasztó",
+            "stat_rate": "Pillanatnyi teljesítmény vagy áramlás",
+            "name": "Név"
+          },
+          "data_description": {
+            "included_in_stat": "Az a fogyasztó, amely mögött ezt mérjük, hogy ne számítson duplán."
+          }
+        }
+      },
+      "error": {
+        "meter_required": "Válassz mérőt.",
+        "no_statistics": "Ehhez még nincs statisztika. Új szenzornál ez néhány perc.",
+        "not_a_meter": "Ez nem fogyasztást számlál. Olyan szenzort válassz, amelynek növekvő összege van.",
+        "wrong_unit": "A mértékegység nem illik ehhez a mérőhöz.",
+        "one_price": "Vagy fix árat, vagy árszenzort adj meg.",
+        "cost_or_price": "Vagy meglévő statisztikát, vagy árat adj meg.",
+        "price_needs_entity": "Csak szenzor árazható. Ehhez a statisztikához meglévő költségstatisztikát válassz.",
+        "invalid_date": "Ez nem érvényes dátum.",
+        "date_in_future": "Ez jövőbeli dátum.",
+        "backfill_needs_price": "A korábbi költségekhez ár vagy fix havi díj kell.",
+        "price_no_history": "Ennek az árszenzornak nincs óránkénti előzménye, ezért nem számolható belőle korábbi költség.",
+        "own_upstream": "Egy fogyasztó nem lehet saját maga mögött.",
+        "already_used": "Ez a mérő már szerepel ezen a helyszínen.",
+        "price_wrong_unit": "Ennek az árnak a mértékegysége nem illik a mérőhöz."
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "electricity": "Villany",
+        "gas": "Gáz",
+        "water": "Víz"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "cost": {
+        "name": "Költség"
+      },
+      "compensation": {
+        "name": "Visszatáplálási bevétel"
+      }
+    }
+  },
+  "issues": {
+    "frontend_incompatible": {
+      "title": "Az Energy Sites nem támogatja ezt a Home Assistant-verziót",
+      "description": "A Home Assistant megváltoztatta, hogyan kapják az energiaoldalai az adatokat. Hogy ne jelenjenek meg hibás számok, a helyszínek irányítópultjai szünetelnek. A mérők és a költségek rögzítése közben folytatódik. Nézd meg, van-e frissítés az Energy Sites-hoz."
+    }
+  }
+}
