@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "energy_sites"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 
 CONF_ICON: Final = "icon"
 CONF_SIDEBAR: Final = "show_in_sidebar"
